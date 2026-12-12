@@ -11,7 +11,7 @@ const contactLinks = [
   {
     label: 'Email',
     icon: Mail,
-    href: 'mailto:maabhay688@email.com',
+    href: 'mailto:maabhay688@gmail.com',
     title: 'Email',
     message: 'Click and send an email to Abhay and get a free quote.',
   },

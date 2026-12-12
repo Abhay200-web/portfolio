@@ -12,7 +12,7 @@ const navItems = [
 ]
 
 const socialLinks = [
-  { label: 'Mail', href: 'mailto:maabhay688@email.com' },
+  { label: 'Mail', href: 'mailto:maabhay688@gmail.com' },
   { label: 'GitHub', href: 'https://github.com/Abhay200-web' },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/abhay-ma-506a7b224' },
   { label: 'WhatsApp', href: 'https://wa.me/918848633024' },
