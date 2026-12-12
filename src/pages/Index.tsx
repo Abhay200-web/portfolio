@@ -6,7 +6,6 @@ import { About } from '@/components/About'
 import { Skills } from '@/components/Skills'
 import { WhatIDo } from '@/components/WhatIDo'
 import { Work } from '@/components/Work'
-import { Projects } from '@/components/Projects'
 import { Contact } from '@/components/Contact'
 import { Preloader } from '@/components/Preloader'
 
@@ -24,7 +23,6 @@ export default function Index() {
         <Skills />
         <WhatIDo />
         <Work />
-        <Projects />
         <Contact />
       </main>
     </div>
