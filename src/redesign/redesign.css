@@ -22,8 +22,9 @@ html:root body { overflow-x: clip; background: #000; }
 .skip:focus { top: 12px; }
 
 /* Navigation */
-.nav { position: fixed; inset: 0 0 auto; z-index: 20; display: flex; justify-content: space-between; padding: 20px var(--pad); transition: color 0.3s, opacity 0.5s; pointer-events: none; font-weight: 500; }
+.nav { position: fixed; inset: 0 0 auto; z-index: 20; display: flex; justify-content: space-between; padding: 20px var(--pad); transition: color 0.3s, opacity 0.5s, transform 0.4s var(--out); pointer-events: none; font-weight: 500; }
 .nav.is-waiting { opacity: 0; }
+.nav.is-hidden:not(:focus-within) { transform: translateY(-101%); }
 .nav-home { display: flex; align-items: center; }
 .nav-home svg { width: 70px; height: auto; }
 .nav a { pointer-events: auto; padding: 4px 0; text-decoration: none; }

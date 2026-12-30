@@ -24,6 +24,8 @@ const nav = [
 export function Portfolio() {
   const root = useRef<HTMLDivElement>(null)
   const [navTone, setNavTone] = useState('light')
+  const [navBg, setNavBg] = useState('transparent')
+  const [navHidden, setNavHidden] = useState(false)
   const [ready, setReady] = useState(false)
   const onReady = useCallback(() => setReady(true), [])
   const [allOpen, setAllOpen] = useState(false)
@@ -49,7 +51,12 @@ export function Portfolio() {
           trigger: s,
           start: 'top 32px',
           end: 'bottom 32px',
-          onToggle: (self) => self.isActive && setNavTone(s.dataset.nav!),
+          onToggle: (self) => {
+            if (!self.isActive) return
+            setNavTone(s.dataset.nav!)
+            // Solid over text sections, clear over the opening.
+            setNavBg(s.id === 'top' ? 'transparent' : getComputedStyle(s).backgroundColor)
+          },
         })
       })
     })
@@ -62,6 +69,20 @@ export function Portfolio() {
     }
   }, [])
 
+  // Hide the menu when scrolling down, bring it back when scrolling up.
+  useEffect(() => {
+    let last = window.scrollY
+    const onScroll = () => {
+      const y = window.scrollY
+      if (y < 80) setNavHidden(false)
+      else if (Math.abs(y - last) < 8) return
+      else setNavHidden(y > last)
+      last = y
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
   // The page gets taller when the full skill list opens.
   useEffect(() => ScrollTrigger.refresh(), [allOpen])
 
@@ -70,7 +91,12 @@ export function Portfolio() {
       <a className="skip" href="#main">
         Skip to content
       </a>
-      <nav className={`nav ${ready ? '' : 'is-waiting'}`} data-tone={navTone} aria-label="Main">
+      <nav
+        className={`nav ${ready ? '' : 'is-waiting'} ${navHidden ? 'is-hidden' : ''}`}
+        data-tone={navTone}
+        style={{ backgroundColor: navBg }}
+        aria-label="Main"
+      >
         <a href="#top" className="nav-home" aria-label="Abhay Ma, back to top">
           <svg viewBox={`0 0 ${MARK.width} ${MARK.height}`} aria-hidden="true">
             <path d={markPath(1)} fill="currentColor" fillRule="evenodd" />
