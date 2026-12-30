@@ -4,7 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { CARD_RATIO, makeStrip, type Geometry } from './cards'
 import { MARK, markPath } from './mark'
 
-const NAME = 'ABHAY M.A.'
+const NAME = 'ABHAY M.A'
 const LEAD =
   'Full-stack software engineer specializing in modern web applications, performant architecture, and interactive digital experiences.'
 
