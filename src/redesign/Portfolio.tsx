@@ -97,7 +97,7 @@ export function Portfolio() {
         style={{ backgroundColor: navBg }}
         aria-label="Main"
       >
-        <a href="#top" className="nav-home" aria-label="Abhay Ma, back to top">
+        <a href="#top" className="nav-home" aria-label="Abhay M.A., back to top">
           <svg viewBox={`0 0 ${MARK.width} ${MARK.height}`} aria-hidden="true">
             <path d={markPath(1)} fill="currentColor" fillRule="evenodd" />
           </svg>
@@ -166,7 +166,7 @@ export function Portfolio() {
                 </li>
               ))}
             </ul>
-            <p className="copy">© {new Date().getFullYear()} Abhay Ma</p>
+            <p className="copy">© {new Date().getFullYear()} Abhay M.A.</p>
           </div>
         </section>
       </main>
