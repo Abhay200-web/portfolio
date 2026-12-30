@@ -116,7 +116,7 @@ html:root body { overflow-x: clip; background: #000; }
 @media (max-width: 767px) {
   .nav { justify-content: center; padding: 14px var(--pad); }
   .nav-home { display: none; }
-  .nav > div { width: 100%; justify-content: space-between; }
+  .nav > div { width: 100%; justify-content: space-between; gap: 8px; }
   .hero { height: 340vh; }
   .hero-bar { grid-template-columns: 1fr; gap: 18px; }
   .hero-year { justify-self: start; }
@@ -142,6 +142,13 @@ html:root body { overflow-x: clip; background: #000; }
 .store-grid h2 { font-size: clamp(26px, 2.4vw, 42px); font-weight: 700; font-stretch: 75%; line-height: 1.05; }
 .store-buy { display: flex; justify-content: space-between; align-items: center; margin-top: auto; font-weight: 700; }
 .store-buy a { background: var(--green); color: #000; padding: 10px 26px; }
+
+/* CV page */
+.cv-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: clamp(32px, 4vw, 56px); font-weight: 700; }
+.cv-actions a { border: 1px solid #fff; padding: 12px 26px; }
+.cv-actions a:first-child { background: var(--green); border-color: var(--green); color: #000; }
+.cv-pages { display: grid; gap: 24px; justify-items: center; }
+.cv-pages canvas { width: min(100%, 900px); height: auto; background: #fff; }
 
 /* Phones and tall screens, including phones in desktop mode: contact details sit right under the headline. */
 @media (max-width: 767px), (orientation: portrait) {

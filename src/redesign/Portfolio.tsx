@@ -19,6 +19,7 @@ const nav = [
   { href: '#services', label: 'Services' },
   { href: '#skills', label: 'Skills' },
   { href: '/store', label: 'Store' },
+  { href: '/cv', label: 'CV' },
   { href: '#contact', label: 'Contact' },
 ]
 
