@@ -44,6 +44,7 @@ html:root body { overflow-x: clip; background: #000; }
 .hero-name-box { position: absolute; left: var(--pad); right: var(--pad); top: 68px; overflow: hidden; pointer-events: none; }
 .hero-name { display: block; width: max-content; white-space: nowrap; font-size: 24vw; font-weight: 800; font-stretch: 62%; line-height: 0.74; padding-top: 0.02em; }
 .hero-letter, .hero-letter > span { display: inline-block; }
+.hero-letter.is-space { width: 0.34em; }
 .hero-side { position: absolute; bottom: var(--pad); font-weight: 700; font-stretch: 85%; line-height: 1.2; }
 .hero-side.is-left { right: calc(50% + var(--card) / 2 + 12px); text-align: right; }
 .hero-side.is-right { left: calc(50% + var(--card) / 2 + 12px); }

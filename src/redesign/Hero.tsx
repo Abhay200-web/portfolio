@@ -4,7 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { CARD_RATIO, makeStrip, type Geometry } from './cards'
 import { MARK, markPath } from './mark'
 
-const NAME = 'ABHAY MA'
+const NAME = 'ABHAY. MA'
 const LEAD =
   'Full-stack software engineer specializing in modern web applications, performant architecture, and interactive digital experiences.'
 
@@ -116,7 +116,7 @@ export function Hero({ onReady }: { onReady: () => void }) {
       measure()
       placePhoto()
       gsap.set(card, { autoAlpha: 0 })
-      gsap.set(mark, { autoAlpha: 0 })
+      gsap.set(mark, { visibility: 'hidden' })
       gsap.set(letters, { yPercent: 112 })
       gsap.set(lead, { yPercent: 110, opacity: 0 })
       gsap.set(q('.line > span'), { yPercent: 110 })
@@ -136,7 +136,7 @@ export function Hero({ onReady }: { onReady: () => void }) {
             .timeline({ onUpdate: paint, onComplete: finish })
             .to(line, { scaleX: 1, duration: 0.3, ease: 'power2.inOut', overwrite: true })
             .set(line, { autoAlpha: 0 })
-            .set(mark, { autoAlpha: 1 })
+            .set(mark, { visibility: 'visible' })
             .to(st, { mark: 0.16, duration: 0.3, ease: 'power2.out' })
             .to(st, { mark: 1, duration: 0.45, ease: 'expo.inOut' }, '>0.1')
             .to(st, { lift: 1, duration: 0.45, ease: 'power3.inOut' }, '>0.25')
@@ -166,7 +166,8 @@ export function Hero({ onReady }: { onReady: () => void }) {
           },
         })
         .to(q('.hero-side, .hero-lead-box'), { opacity: 0, duration: 0.08 }, 0)
-        .to(mark, { opacity: 0, duration: 0.08 }, 0)
+        // Explicit start value: on a reload halfway down, the logo is still hidden when this is first read.
+        .fromTo(mark, { opacity: 1 }, { opacity: 0, duration: 0.08, immediateRender: false }, 0)
         .to(q('.hero-letter'), { yPercent: -112, duration: 0.2, stagger: 0.012, ease: 'power2.in' }, 0.02)
         .to(zoom, { p: 1, duration: 0.5, ease: 'power2.inOut', onUpdate: placePhoto }, 0)
         .to(q('.hero-statement'), { opacity: 1, duration: 0.08 }, 0.4)
@@ -205,7 +206,7 @@ export function Hero({ onReady }: { onReady: () => void }) {
         <div className="hero-name-box">
           <h1 className="hero-name" aria-label="Abhay Ma">
             {NAME.split('').map((c, i) => (
-              <span className="hero-letter" key={i} aria-hidden="true">
+              <span className={`hero-letter ${c === ' ' ? 'is-space' : ''}`} key={i} aria-hidden="true">
                 <span>{c === ' ' ? '\u00a0' : c}</span>
               </span>
             ))}
