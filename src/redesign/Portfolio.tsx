@@ -1,11 +1,13 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
 import '@fontsource-variable/archivo/wdth.css'
 import './redesign.css'
 import { Hero } from './Hero'
+import { MARK, markPath } from './mark'
 import { Rows } from './Rows'
+import { Scatter } from './Scatter'
 import { allSkills, coreSkills, email, experience, links, projects, services } from './content'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -22,6 +24,8 @@ const nav = [
 export function Portfolio() {
   const root = useRef<HTMLDivElement>(null)
   const [navTone, setNavTone] = useState('light')
+  const [ready, setReady] = useState(false)
+  const onReady = useCallback(() => setReady(true), [])
   const [allOpen, setAllOpen] = useState(false)
 
   useEffect(() => {
@@ -49,16 +53,6 @@ export function Portfolio() {
         })
       })
     })
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
-      // Headlines open from condensed to wide as they arrive.
-      gsap.utils.toArray<HTMLElement>('.stretch').forEach((h) => {
-        gsap.fromTo(
-          h,
-          { '--w': 62 },
-          { '--w': 100, ease: 'none', scrollTrigger: { trigger: h, start: 'top bottom', end: 'top 35%', scrub: true } },
-        )
-      })
-    })
     // Section positions move once the font arrives, so measure again.
     let alive = true
     document.fonts.ready.then(() => alive && ScrollTrigger.refresh())
@@ -76,9 +70,11 @@ export function Portfolio() {
       <a className="skip" href="#main">
         Skip to content
       </a>
-      <nav className="nav" data-tone={navTone} aria-label="Main">
-        <a href="#top" className="nav-home">
-          Abhay Ma
+      <nav className={`nav ${ready ? '' : 'is-waiting'}`} data-tone={navTone} aria-label="Main">
+        <a href="#top" className="nav-home" aria-label="Abhay Ma, back to top">
+          <svg viewBox={`0 0 ${MARK.width} ${MARK.height}`} aria-hidden="true">
+            <path d={markPath(1)} fill="currentColor" fillRule="evenodd" />
+          </svg>
         </a>
         <div>
           {nav.map((n) => (
@@ -90,7 +86,7 @@ export function Portfolio() {
       </nav>
 
       <main id="main">
-        <Hero />
+        <Hero onReady={onReady} />
         {projects.length > 0 && <Rows id="projects" heading="Projects" rows={projects} />}
         <Rows id="experience" heading="Experience" rows={experience} />
 
@@ -126,8 +122,8 @@ export function Portfolio() {
           </div>
         </section>
 
-        <section className="contact" id="contact" data-nav="light">
-          <h2 className="stretch">Let's build something.</h2>
+        <section className="contact" id="contact" data-nav="dark">
+          <Scatter text="Let's build something." />
           <div className="contact-foot">
             <div>
               <p>Have a project, idea or opportunity? Let's talk.</p>
