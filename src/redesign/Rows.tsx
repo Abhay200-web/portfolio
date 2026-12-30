@@ -24,8 +24,17 @@ export function Rows({ id, heading, rows }: { id: string; heading: string; rows:
       // The tile travels only in the empty right-hand part of the row, so it never covers the text.
       const from = window.innerWidth * 0.68
       const to = window.innerWidth - t.offsetWidth - 24
-      x(from + (Math.max(to, from) - from) * (e.clientX / window.innerWidth))
-      y(gsap.utils.clamp(70, window.innerHeight - t.offsetHeight - 20, e.clientY - t.offsetHeight / 2))
+      const left = from + (Math.max(to, from) - from) * (e.clientX / window.innerWidth)
+      const top = gsap.utils.clamp(70, window.innerHeight - t.offsetHeight - 20, e.clientY - t.offsetHeight / 2)
+      // On entering the list the tile starts in place. After that it trails the cursor.
+      if (e.type === 'pointerenter') {
+        x(left, left)
+        y(top, top)
+        last = e.clientX
+        return
+      }
+      x(left)
+      y(top)
       if (!still) {
         skew(gsap.utils.clamp(-14, 14, (e.clientX - last) * -0.5))
         window.clearTimeout(settle)
@@ -33,8 +42,10 @@ export function Rows({ id, heading, rows }: { id: string; heading: string; rows:
       }
       last = e.clientX
     }
+    el.addEventListener('pointerenter', move)
     el.addEventListener('pointermove', move)
     return () => {
+      el.removeEventListener('pointerenter', move)
       el.removeEventListener('pointermove', move)
       window.clearTimeout(settle)
     }
