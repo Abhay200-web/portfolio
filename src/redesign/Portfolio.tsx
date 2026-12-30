@@ -14,11 +14,12 @@ gsap.registerPlugin(ScrollTrigger)
 ScrollTrigger.config({ ignoreMobileResize: true })
 
 const nav = [
-  ...(projects.length ? [{ id: 'projects', label: 'Projects' }] : []),
-  { id: 'experience', label: 'Experience' },
-  { id: 'services', label: 'Services' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'contact', label: 'Contact' },
+  ...(projects.length ? [{ href: '#projects', label: 'Projects' }] : []),
+  { href: '#experience', label: 'Experience' },
+  { href: '#services', label: 'Services' },
+  { href: '#skills', label: 'Skills' },
+  { href: '/store', label: 'Store' },
+  { href: '#contact', label: 'Contact' },
 ]
 
 export function Portfolio() {
@@ -104,7 +105,7 @@ export function Portfolio() {
         </a>
         <div>
           {nav.map((n) => (
-            <a key={n.id} href={`#${n.id}`}>
+            <a key={n.href} href={n.href}>
               {n.label}
             </a>
           ))}

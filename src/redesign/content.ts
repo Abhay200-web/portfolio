@@ -19,6 +19,22 @@ export type Row = {
 // }
 export const projects: Row[] = []
 
+export type Product = {
+  title: string
+  description: string
+  price: string
+  image?: string
+  href?: string // checkout link from your payment service
+}
+
+// Add products here and they appear on the /store page. While empty, it shows "coming soon".
+// Example:
+// {
+//   title: 'Product name', description: 'What the buyer gets.', price: '₹499',
+//   image: '/store/name.webp', href: 'https://...',
+// }
+export const products: Product[] = []
+
 export const experience: Row[] = [
   {
     title: 'C Design',

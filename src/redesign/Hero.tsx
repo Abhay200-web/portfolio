@@ -13,7 +13,7 @@ const FACE = { x: 0.505, y: 0.295 }
 
 const mix = (a: number, b: number, t: number) => a + (b - a) * t
 
-type Props = { onReady: () => void; nav: { id: string; label: string }[] }
+type Props = { onReady: () => void; nav: { href: string; label: string }[] }
 
 export function Hero({ onReady, nav }: Props) {
   const root = useRef<HTMLElement>(null)
@@ -223,7 +223,7 @@ export function Hero({ onReady, nav }: Props) {
             <nav className="hero-nav" aria-label="Sections">
               <span className="hero-label">Nav:</span>
               {nav.map((n) => (
-                <a key={n.id} href={`#${n.id}`}>
+                <a key={n.href} href={n.href}>
                   {n.label}
                 </a>
               ))}
