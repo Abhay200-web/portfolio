@@ -150,6 +150,14 @@ html:root body { overflow-x: clip; background: #000; }
 .cv-pages { display: grid; gap: 24px; justify-items: center; }
 .cv-pages canvas { width: min(100%, 900px); height: auto; background: #fff; }
 
+/* Wide screens: title and buttons on the left, the CV on the right from the top. */
+@media (min-width: 900px) {
+  .cv main { display: grid; grid-template-columns: 1fr minmax(0, 780px); grid-template-rows: auto auto 1fr; column-gap: clamp(24px, 4vw, 80px); align-items: start; margin-top: 20px; }
+  .cv main > * { grid-column: 1; }
+  .cv h1 { font-size: min(18vw, 340px); margin: clamp(20px, 4vw, 64px) 0 clamp(24px, 3vw, 48px); }
+  .cv .cv-pages { grid-column: 2; grid-row: 1 / -1; }
+}
+
 /* Phones and tall screens, including phones in desktop mode: contact details sit right under the headline. */
 @media (max-width: 767px), (orientation: portrait) {
   .contact { min-height: 0; justify-content: flex-start; gap: clamp(36px, 6vw, 64px); padding-bottom: clamp(48px, 8vw, 90px); }
