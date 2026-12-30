@@ -41,16 +41,19 @@ html:root body { overflow-x: clip; background: #000; }
 .hero-strip { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .hero-line { position: absolute; left: 50%; top: 50%; width: 100px; height: 2px; margin-top: -1px; translate: -50% 0; background: #fff; transform-origin: 0 50%; }
 .hero-mark { position: absolute; left: 0; top: 0; height: auto; overflow: visible; }
-.hero-name-box { position: absolute; left: var(--pad); right: var(--pad); top: 68px; overflow: hidden; pointer-events: none; }
+.hero-head { position: absolute; left: var(--pad); right: var(--pad); top: var(--pad); pointer-events: none; }
+.hero-name-box { overflow: hidden; }
 .hero-name { display: block; width: max-content; white-space: nowrap; font-size: 24vw; font-weight: 800; font-stretch: 62%; line-height: 0.74; padding-top: 0.02em; }
 .hero-letter, .hero-letter > span { display: inline-block; }
 .hero-letter.is-space { width: 0.34em; }
-.hero-side { position: absolute; bottom: var(--pad); font-weight: 700; font-stretch: 85%; line-height: 1.2; }
-.hero-side.is-left { right: calc(50% + var(--card) / 2 + 12px); text-align: right; }
-.hero-side.is-right { left: calc(50% + var(--card) / 2 + 12px); }
-.hero-side > span { display: block; overflow: hidden; }
-.hero-side > span > span { display: block; }
-.hero-lead-box { position: absolute; overflow: hidden; width: 1px; height: 1px; clip-path: inset(50%); }
+.hero-bar { display: grid; grid-template-columns: 1fr auto 1fr; gap: 24px; align-items: start; margin-top: clamp(14px, 1.6vw, 30px); font-size: clamp(13px, 0.8vw, 16px); font-weight: 700; font-stretch: 75%; line-height: 1.15; text-transform: uppercase; }
+.hero-info { display: flex; gap: 8px; }
+.hero-info p { max-width: 38ch; }
+.hero-label { font-size: 0.7em; line-height: 1.65; }
+.hero-nav { display: flex; flex-wrap: wrap; gap: 4px clamp(10px, 1vw, 18px); }
+.hero-nav a { pointer-events: auto; text-decoration: none; }
+.hero-nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.hero-year { justify-self: end; }
 .hero-statement { isolation: isolate; position: absolute; left: var(--pad); top: 50%; transform: translateY(-50%); width: min(46vw, 900px); }
 .hero-statement h2 { font-size: clamp(36px, 5.2vw, 104px); font-weight: 700; font-stretch: 75%; line-height: 1; letter-spacing: -0.01em; }
 .line { display: block; overflow: hidden; padding-bottom: 0.12em; margin-bottom: -0.08em; }
@@ -115,10 +118,8 @@ html:root body { overflow-x: clip; background: #000; }
   .nav-home { display: none; }
   .nav > div { width: 100%; justify-content: space-between; }
   .hero { height: 340vh; }
-  .hero-name-box { top: 62px; }
-  .hero-side { display: none; }
-  .hero-lead-box { width: auto; height: auto; clip-path: none; left: var(--pad); right: var(--pad); top: calc(62px + 25vw + 24px); }
-  .hero-lead { max-width: 36ch; }
+  .hero-bar { grid-template-columns: 1fr; gap: 18px; }
+  .hero-year { justify-self: start; }
   .hero-statement { top: auto; bottom: var(--pad); transform: none; width: auto; right: var(--pad); }
   .hero-statement::before { content: ''; position: absolute; inset: -110px calc(var(--pad) * -1) calc(var(--pad) * -1); background: linear-gradient(transparent, #000 45%); z-index: -1; }
   .hero-more { margin-top: 16px; }
@@ -138,14 +139,14 @@ html:root body { overflow-x: clip; background: #000; }
 
 @media (prefers-reduced-motion: reduce) {
   .hero { height: auto; }
-  .hero-pin { position: relative; height: auto; min-height: 100svh; padding: 68px 0 60px; }
-  .hero-strip, .hero-line, .hero-mark, .hero-side { display: none; }
+  .hero-pin { position: relative; height: auto; min-height: 100svh; padding: var(--pad) 0 60px; }
+  .hero-strip, .hero-line, .hero-mark { display: none; }
   .hero-window { position: relative; margin: 24px var(--pad) 0; height: min(66vw, 70svh); }
   .hero-window img { height: 100%; left: 50%; translate: -50% 0; }
   .hero-pin { display: flex; flex-direction: column; }
-  .hero-name-box, .hero-lead-box, .hero-statement { position: relative; inset: auto; transform: none; width: auto; height: auto; clip-path: none; margin: 0 var(--pad); }
-  .hero-name-box { order: -1; }
-  .hero-lead-box, .hero-statement { margin-top: 28px; max-width: 60ch; }
+  .hero-head, .hero-statement { position: relative; inset: auto; transform: none; width: auto; height: auto; clip-path: none; margin: 0 var(--pad); }
+  .hero-head { order: -1; }
+  .hero-statement { margin-top: 28px; max-width: 60ch; }
   .hero-statement::before { display: none; }
   .rd *, .rd *::before { transition: none !important; }
 }

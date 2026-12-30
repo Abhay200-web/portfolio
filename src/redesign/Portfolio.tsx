@@ -25,7 +25,7 @@ export function Portfolio() {
   const root = useRef<HTMLDivElement>(null)
   const [navTone, setNavTone] = useState('light')
   const [navBg, setNavBg] = useState('transparent')
-  const [navHidden, setNavHidden] = useState(false)
+  const [navHidden, setNavHidden] = useState(true)
   const [ready, setReady] = useState(false)
   const onReady = useCallback(() => setReady(true), [])
   const [allOpen, setAllOpen] = useState(false)
@@ -69,12 +69,12 @@ export function Portfolio() {
     }
   }, [])
 
-  // Hide the menu when scrolling down, bring it back when scrolling up.
+  // The opening screen has its own menu under the name. Past it, hide this one on the way down and show it on the way up.
   useEffect(() => {
     let last = window.scrollY
     const onScroll = () => {
       const y = window.scrollY
-      if (y < 80) setNavHidden(false)
+      if (y < window.innerHeight * 0.6) setNavHidden(true)
       else if (Math.abs(y - last) < 8) return
       else setNavHidden(y > last)
       last = y
@@ -112,7 +112,7 @@ export function Portfolio() {
       </nav>
 
       <main id="main">
-        <Hero onReady={onReady} />
+        <Hero onReady={onReady} nav={nav} />
         {projects.length > 0 && <Rows id="projects" heading="Projects" rows={projects} />}
         <Rows id="experience" heading="Experience" rows={experience} />
 

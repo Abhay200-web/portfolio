@@ -13,7 +13,9 @@ const FACE = { x: 0.505, y: 0.295 }
 
 const mix = (a: number, b: number, t: number) => a + (b - a) * t
 
-export function Hero({ onReady }: { onReady: () => void }) {
+type Props = { onReady: () => void; nav: { id: string; label: string }[] }
+
+export function Hero({ onReady, nav }: Props) {
   const root = useRef<HTMLElement>(null)
 
   useLayoutEffect(() => {
@@ -28,7 +30,7 @@ export function Hero({ onReady }: { onReady: () => void }) {
     const photo = q('.hero-window img')[0] as HTMLImageElement
     const canvas = q('canvas')[0] as HTMLCanvasElement
     const letters = q('.hero-letter > span')
-    const lead = q('.hero-side span > span, .hero-lead')
+    const info = q('.hero-bar > *')
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
     let g: Geometry
@@ -118,7 +120,7 @@ export function Hero({ onReady }: { onReady: () => void }) {
       gsap.set(card, { autoAlpha: 0 })
       gsap.set(mark, { visibility: 'hidden' })
       gsap.set(letters, { yPercent: 112 })
-      gsap.set(lead, { yPercent: 110, opacity: 0 })
+      gsap.set(info, { y: 20, opacity: 0 })
       gsap.set(q('.line > span'), { yPercent: 110 })
       gsap.set(q('.hero-more, .hero-statement'), { opacity: 0 })
 
@@ -144,7 +146,7 @@ export function Hero({ onReady }: { onReady: () => void }) {
             .to(st, { drop: 1, duration: 1.15, ease: 'none' }, '>-0.05')
             .to(letters, { yPercent: 0, duration: 0.9, ease: 'expo.out', stagger: 0.05 }, '<0.45')
             .set(card, { autoAlpha: 1 }, '>-0.3')
-            .to(lead, { yPercent: 0, opacity: 1, duration: 0.6, ease: 'expo.out', stagger: 0.04 }, '<-0.25')
+            .to(info, { y: 0, opacity: 1, duration: 0.6, ease: 'expo.out', stagger: 0.06 }, '<-0.25')
             .call(onReady, undefined, '<')
           if (window.scrollY > 10) intro.progress(1)
           else paint()
@@ -165,7 +167,7 @@ export function Hero({ onReady }: { onReady: () => void }) {
             },
           },
         })
-        .to(q('.hero-side, .hero-lead-box'), { opacity: 0, duration: 0.08 }, 0)
+        .to(q('.hero-bar'), { autoAlpha: 0, duration: 0.08 }, 0)
         // Explicit start value: on a reload halfway down, the logo is still hidden when this is first read.
         .fromTo(mark, { opacity: 1 }, { opacity: 0, duration: 0.08, immediateRender: false }, 0)
         .to(q('.hero-letter'), { yPercent: -112, duration: 0.2, stagger: 0.012, ease: 'power2.in' }, 0.02)
@@ -203,28 +205,31 @@ export function Hero({ onReady }: { onReady: () => void }) {
           <img src="/portrait.webp" alt="Abhay M.A." width={1536} height={1024} />
         </div>
 
-        <div className="hero-name-box">
-          <h1 className="hero-name" aria-label="Abhay M.A.">
-            {NAME.split('').map((c, i) => (
-              <span className={`hero-letter ${c === ' ' ? 'is-space' : ''}`} key={i} aria-hidden="true">
-                <span>{c === ' ' ? '\u00a0' : c}</span>
-              </span>
-            ))}
-          </h1>
-        </div>
-
-        <div className="hero-lead-box">
-          <p className="hero-lead">{LEAD}</p>
-        </div>
-        <div className="hero-side is-left" aria-hidden="true">
-          <span><span>Full-stack software engineer</span></span>
-          <span><span>specializing in modern</span></span>
-          <span><span>web applications,</span></span>
-        </div>
-        <div className="hero-side is-right" aria-hidden="true">
-          <span><span>performant architecture,</span></span>
-          <span><span>and interactive</span></span>
-          <span><span>digital experiences.</span></span>
+        <div className="hero-head">
+          <div className="hero-name-box">
+            <h1 className="hero-name" aria-label="Abhay M.A.">
+              {NAME.split('').map((c, i) => (
+                <span className={`hero-letter ${c === ' ' ? 'is-space' : ''}`} key={i} aria-hidden="true">
+                  <span>{c === ' ' ? '\u00a0' : c}</span>
+                </span>
+              ))}
+            </h1>
+          </div>
+          <div className="hero-bar">
+            <div className="hero-info">
+              <span className="hero-label">Info:</span>
+              <p>{LEAD}</p>
+            </div>
+            <nav className="hero-nav" aria-label="Sections">
+              <span className="hero-label">Nav:</span>
+              {nav.map((n) => (
+                <a key={n.id} href={`#${n.id}`}>
+                  {n.label}
+                </a>
+              ))}
+            </nav>
+            <p className="hero-year">©{new Date().getFullYear()}</p>
+          </div>
         </div>
 
         <canvas className="hero-strip" aria-hidden="true" />
