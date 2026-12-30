@@ -22,8 +22,9 @@ html:root body { overflow-x: clip; background: #000; }
 .skip:focus { top: 12px; }
 
 /* Navigation */
-.nav { position: fixed; inset: 0 0 auto; z-index: 20; display: flex; justify-content: space-between; padding: 20px var(--pad); transition: color 0.3s, opacity 0.5s; pointer-events: none; font-weight: 500; }
+.nav { position: fixed; inset: 0 0 auto; z-index: 20; display: flex; justify-content: space-between; padding: 20px var(--pad); transition: color 0.3s, opacity 0.5s, transform 0.4s var(--out); pointer-events: none; font-weight: 500; }
 .nav.is-waiting { opacity: 0; }
+.nav.is-hidden:not(:focus-within) { transform: translateY(-101%); }
 .nav-home { display: flex; align-items: center; }
 .nav-home svg { width: 70px; height: auto; }
 .nav a { pointer-events: auto; padding: 4px 0; text-decoration: none; }
@@ -123,6 +124,15 @@ html:root body { overflow-x: clip; background: #000; }
   .row-meta { grid-template-columns: 1fr; gap: 6px; }
   .services, .services dl, .all, .contact-foot { grid-template-columns: 1fr; }
   .services .heading { position: static; }
+}
+
+/* Phones and tall screens, including phones in desktop mode: contact details sit right under the headline. */
+@media (max-width: 767px), (orientation: portrait) {
+  .contact { min-height: 0; justify-content: flex-start; gap: clamp(36px, 6vw, 64px); padding-bottom: clamp(48px, 8vw, 90px); }
+  .contact-foot { grid-template-columns: 1fr; gap: clamp(24px, 4vw, 40px); justify-items: start; font-size: clamp(17px, 2.5vw, 28px); }
+  .email { font-size: clamp(28px, 5vw, 56px); }
+  .contact li a { padding: 9px 0; }
+  .copy { margin-top: 16px; font-size: 0.85em; }
 }
 
 @media (prefers-reduced-motion: reduce) {
