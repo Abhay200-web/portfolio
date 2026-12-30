@@ -4,7 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { CARD_RATIO, makeStrip, type Geometry } from './cards'
 import { MARK, markPath } from './mark'
 
-const NAME = 'ABHAY. MA'
+const NAME = 'ABHAY M.A.'
 const LEAD =
   'Full-stack software engineer specializing in modern web applications, performant architecture, and interactive digital experiences.'
 
@@ -200,11 +200,11 @@ export function Hero({ onReady }: { onReady: () => void }) {
     <section className="hero" id="top" data-nav="light" ref={root}>
       <div className="hero-pin">
         <div className="hero-window">
-          <img src="/portrait.webp" alt="Abhay Ma" width={1536} height={1024} />
+          <img src="/portrait.webp" alt="Abhay M.A." width={1536} height={1024} />
         </div>
 
         <div className="hero-name-box">
-          <h1 className="hero-name" aria-label="Abhay Ma">
+          <h1 className="hero-name" aria-label="Abhay M.A.">
             {NAME.split('').map((c, i) => (
               <span className={`hero-letter ${c === ' ' ? 'is-space' : ''}`} key={i} aria-hidden="true">
                 <span>{c === ' ' ? '\u00a0' : c}</span>
